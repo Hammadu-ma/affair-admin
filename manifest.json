@@ -2,7 +2,7 @@
   "name": "Social Affair",
   "short_name": "Social Affair",
   "description": "Social Affair",
-  "start_url": "/index.html",
+  "start_url": "/admin.html",
   "display": "standalone",
 
   "background_color": "#F8FAFC",
