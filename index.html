@@ -5,20 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
     <title>JUMJ | Payments Management</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <!-- Unpaid Page (unpaid.html) -->
-    <script type="module" src="nav.js"></script>
-        <!-- PWA Meta Tags -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <!-- PWA Meta Tags -->
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3b82f6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="ALIF Med">
+    <meta name="apple-mobile-web-app-title" content="JUMJ Admin">
     
     <!-- Apple Touch Icons -->
     <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
     <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192x192.png">
-    <script src="anticopy.js"></script>
     <style>
         * {
             margin: 0;
@@ -31,6 +29,7 @@
             background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
             color: #1e293b;
             min-height: 100vh;
+            padding-bottom: 80px;
         }
 
         ::-webkit-scrollbar {
@@ -57,7 +56,7 @@
         }
         .header-title h1 {
             font-size: 28px;
-            font-weight: 700;
+            font-weight: 800;
             background: linear-gradient(135deg, #0f172a, #3b82f6);
             background-clip: text;
             -webkit-background-clip: text;
@@ -80,7 +79,7 @@
             border-radius: 24px;
             padding: 20px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
             border: 1px solid rgba(0,0,0,0.05);
         }
         .stat-card:hover {
@@ -132,6 +131,7 @@
             color: #64748b;
             margin-bottom: 6px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         .filter-group input, .filter-group select {
             width: 100%;
@@ -140,6 +140,7 @@
             border-radius: 12px;
             font-size: 14px;
             outline: none;
+            font-family: 'Inter', sans-serif;
         }
         .filter-group input:focus, .filter-group select:focus {
             border-color: #3b82f6;
@@ -222,17 +223,18 @@
             position: absolute;
             top: 16px;
             right: 16px;
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             cursor: pointer;
             z-index: 10;
+            accent-color: #3b82f6;
         }
         .card-header {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 12px;
-            padding-right: 28px;
+            padding-right: 32px;
         }
         .member-avatar {
             width: 44px;
@@ -301,6 +303,7 @@
             cursor: pointer;
             transition: all 0.2s;
             border: none;
+            font-family: 'Inter', sans-serif;
         }
         .action-btn.approve {
             background: #10b981;
@@ -308,12 +311,21 @@
         }
         .action-btn.approve:hover {
             background: #059669;
+            transform: scale(1.02);
         }
         .action-btn.reject {
             background: #ef4444;
             color: white;
         }
         .action-btn.reject:hover {
+            background: #dc2626;
+            transform: scale(1.02);
+        }
+        .action-btn.delete {
+            background: #ef4444;
+            color: white;
+        }
+        .action-btn.delete:hover {
             background: #dc2626;
         }
         .action-btn.history {
@@ -322,6 +334,85 @@
         }
         .action-btn.history:hover {
             background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        /* Native-style Action Bar */
+        .bulk-actions-bar {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 60px;
+            gap: 16px;
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+            transition: transform 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+            display: flex;
+            align-items: center;
+        }
+        .bulk-actions-bar.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .bulk-selected-count {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+        .bulk-btn {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        .bulk-btn.approve {
+            background: #10b981;
+            color: white;
+        }
+        .bulk-btn.approve:hover {
+            background: #059669;
+            transform: scale(1.02);
+        }
+        .bulk-btn.reject {
+            background: #f59e0b;
+            color: white;
+        }
+        .bulk-btn.reject:hover {
+            background: #d97706;
+        }
+        .bulk-btn.delete {
+            background: #ef4444;
+            color: white;
+        }
+        .bulk-btn.delete:hover {
+            background: #dc2626;
+        }
+        .bulk-btn.close {
+            background: #475569;
+            color: white;
+        }
+        .bulk-btn.close:hover {
+            background: #334155;
+        }
+        .bulk-divider {
+            width: 1px;
+            height: 30px;
+            background: rgba(255,255,255,0.2);
         }
 
         /* History Modal */
@@ -476,6 +567,7 @@
         }
         .history-amount.approved { color: #10b981; font-weight: 700; }
         .history-amount.pending { color: #f59e0b; }
+        .history-amount.rejected { color: #ef4444; text-decoration: line-through; }
         .total-section {
             padding: 16px 24px;
             background: #f1f5f9;
@@ -494,32 +586,6 @@
             padding: 40px;
             color: #94a3b8;
         }
-        .bulk-actions-bar {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1e293b;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 60px;
-            display: none;
-            gap: 16px;
-            z-index: 100;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-        .bulk-actions-bar.show { display: flex; }
-        .bulk-btn {
-            padding: 8px 16px;
-            border-radius: 40px;
-            border: none;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .bulk-btn.approve { background: #10b981; color: white; }
-        .bulk-btn.reject { background: #ef4444; color: white; }
-        .bulk-btn.close { background: #475569; color: white; }
         .toast {
             position: fixed;
             bottom: 100px;
@@ -528,10 +594,12 @@
             background: #1e293b;
             color: white;
             text-align: center;
-            padding: 12px;
+            padding: 14px 20px;
             border-radius: 60px;
             z-index: 1001;
             animation: slideUp 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
         @keyframes slideUp {
             from { transform: translateY(100px); opacity: 0; }
@@ -542,6 +610,9 @@
             .stats-row { grid-template-columns: 1fr; }
             .kanban-board { flex-direction: column; }
             .member-stats { flex-direction: column; gap: 8px; }
+            .bulk-actions-bar { padding: 6px 16px; gap: 8px; flex-wrap: wrap; width: calc(100% - 32px); border-radius: 48px; }
+            .bulk-btn { padding: 8px 16px; font-size: 12px; }
+            .bulk-selected-count { font-size: 12px; padding: 4px 10px; }
         }
     </style>
 </head>
@@ -551,7 +622,7 @@
     <div class="payments-header">
         <div class="header-title">
             <h1>Payment Management</h1>
-            <p>Review, approve, and explore member contribution history</p>
+            <p>Review, approve, reject, and delete contributions</p>
         </div>
     </div>
 
@@ -579,7 +650,6 @@
         <div class="kanban-column">
             <div class="column-header pending">
                 <div class="column-title"><i class="fa fa-clock" style="color:#f59e0b;"></i><span>Pending Review</span><span class="column-count" id="pendingCount">0</span></div>
-                <button class="bulk-select-column" data-column="pending" style="background:none; border:none; cursor:pointer; color:#64748b;"><i class="fa fa-check-double"></i></button>
             </div>
             <div class="payment-cards" id="pendingCards"></div>
         </div>
@@ -598,10 +668,13 @@
     </div>
 </div>
 
+<!-- Native Beautiful Action Bar -->
 <div class="bulk-actions-bar" id="bulkBar">
-    <span id="selectedCount">0</span> selected
-    <button class="bulk-btn approve" id="bulkApproveBtn"><i class="fa fa-check"></i> Approve All</button>
-    <button class="bulk-btn reject" id="bulkRejectBtn"><i class="fa fa-times"></i> Reject All</button>
+    <span class="bulk-selected-count" id="selectedCount">0 selected</span>
+    <div class="bulk-divider"></div>
+    <button class="bulk-btn approve" id="bulkApproveBtn"><i class="fa fa-check-circle"></i> Approve</button>
+    <button class="bulk-btn reject" id="bulkRejectBtn"><i class="fa fa-times-circle"></i> Reject</button>
+    <button class="bulk-btn delete" id="bulkDeleteBtn"><i class="fa fa-trash-alt"></i> Delete</button>
     <button class="bulk-btn close" id="bulkCloseBtn"><i class="fa fa-times"></i> Close</button>
 </div>
 
@@ -629,7 +702,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, updateDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBXFcbQlTB1mXBsHd_bxnHdgS7dmHK_x3k",
@@ -719,13 +792,13 @@ function renderColumn(containerId, payments, status) {
                 <div class="timestamp"><i class="fa fa-paper-plane"></i> ${p.submittedAt?.toDate ? formatRelativeTime(p.submittedAt.toDate()) : 'Pending'}</div>
                 <div class="action-buttons">
                     ${status === "pending" ? `<button class="action-btn approve" onclick="event.stopPropagation(); window.approvePayment('${p.id}')"><i class="fa fa-check"></i> Approve</button><button class="action-btn reject" onclick="event.stopPropagation(); window.rejectPayment('${p.id}')"><i class="fa fa-times"></i> Reject</button>` : ''}
+                    <button class="action-btn delete" onclick="event.stopPropagation(); window.deletePayment('${p.id}')"><i class="fa fa-trash"></i> Delete</button>
                     <button class="action-btn history" onclick="event.stopPropagation(); window.showMemberHistory('${p.memberId || p.uid}', '${p.memberName}')"><i class="fa fa-history"></i> History</button>
                 </div>
             </div>
         </div>
     `).join('');
     
-    // Attach checkbox events
     document.querySelectorAll('.card-checkbox').forEach(cb => {
         cb.addEventListener('change', (e) => {
             e.stopPropagation();
@@ -762,6 +835,16 @@ window.rejectPayment = async (id) => {
     await loadData();
 };
 
+window.deletePayment = async (id) => {
+    if (confirm("⚠️ Permanently delete this payment record? This action cannot be undone.")) {
+        await deleteDoc(doc(db, "payments", id));
+        showToast("🗑️ Payment deleted permanently");
+        selectedPaymentIds.delete(id);
+        updateBulkBar();
+        await loadData();
+    }
+};
+
 async function bulkApprove() {
     for (const id of selectedPaymentIds) {
         await updateDoc(doc(db, "payments", id), { status: "approved", approvedAt: serverTimestamp() });
@@ -782,15 +865,27 @@ async function bulkReject() {
     await loadData();
 }
 
+async function bulkDelete() {
+    if (confirm(`⚠️ Permanently delete ${selectedPaymentIds.size} payment(s)? This action cannot be undone.`)) {
+        for (const id of selectedPaymentIds) {
+            await deleteDoc(doc(db, "payments", id));
+        }
+        showToast(`🗑️ Deleted ${selectedPaymentIds.size} payments permanently`);
+        selectedPaymentIds.clear();
+        updateBulkBar();
+        await loadData();
+    }
+}
+
 function updateBulkBar() {
     const bar = document.getElementById("bulkBar");
     const count = selectedPaymentIds.size;
-    document.getElementById("selectedCount").innerText = count;
+    document.getElementById("selectedCount").innerHTML = `${count} selected`;
     if (count > 0) bar.classList.add("show");
     else bar.classList.remove("show");
 }
 
-// ========== FIXED HISTORY MODAL WITH WORKING FILTERS ==========
+// History Modal Functions
 window.showMemberHistory = async (memberId, memberName) => {
     const memberPayments = allPayments.filter(p => (p.memberId === memberId || p.uid === memberId));
     const member = allMembers.find(m => m.id === memberId);
@@ -815,18 +910,15 @@ window.showMemberHistory = async (memberId, memberName) => {
         </div>
     `;
     
-    // Get unique years
     const years = [...new Set(memberPayments.map(p => {
         if (!p.monthsPaid) return null;
         const yearMatch = p.monthsPaid[0]?.match(/\d{4}/);
         return yearMatch ? yearMatch[0] : null;
     }).filter(y => y))].sort().reverse();
     
-    // Reset filters to 'all' when opening new member
     currentYearFilter = 'all';
     currentMonthFilter = 'all';
     
-    // Render year filter
     document.getElementById("yearFilterContainer").innerHTML = `
         <div class="year-chip ${currentYearFilter === 'all' ? 'active' : ''}" data-year="all">All Years</div>
         ${years.map(y => `<div class="year-chip ${currentYearFilter === y ? 'active' : ''}" data-year="${y}">${y}</div>`).join('')}
@@ -838,7 +930,6 @@ window.showMemberHistory = async (memberId, memberName) => {
         ${months.map(m => `<div class="month-chip ${currentMonthFilter === m ? 'active' : ''}" data-month="${m}">${m}</div>`).join('')}
     `;
     
-    // Add click handlers - FIXED: Re-attach events and update active state
     document.querySelectorAll('.year-chip').forEach(chip => {
         chip.addEventListener('click', () => {
             document.querySelectorAll('.year-chip').forEach(c => c.classList.remove('active'));
@@ -909,6 +1000,7 @@ document.getElementById("globalSearch")?.addEventListener("input", () => renderK
 document.getElementById("dateRangeFilter")?.addEventListener("change", () => renderKanban());
 document.getElementById("bulkApproveBtn")?.addEventListener("click", bulkApprove);
 document.getElementById("bulkRejectBtn")?.addEventListener("click", bulkReject);
+document.getElementById("bulkDeleteBtn")?.addEventListener("click", bulkDelete);
 document.getElementById("bulkCloseBtn")?.addEventListener("click", () => {
     selectedPaymentIds.clear();
     updateBulkBar();
